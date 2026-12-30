@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="310" viewBox="0 0 1100 310" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif"><rect width="1100" height="310" rx="22" fill="#0b1930"/>
+<text x="35" y="47" font-size="27" fill="#f5faff" font-weight="700">Qwen2.5-1.5B   /   Xeon 6985P-C</text>
+<text x="741" y="45" font-size="20" fill="#b7cbe3" font-weight="500">2 threads     •     tokens / second</text>
+<text x="280" y="101" font-size="21" fill="#b7cbe3" font-weight="700">Prefill   /   64 tokens</text>
+<text x="35" y="151" font-size="22" fill="#53e5c1" font-weight="700">BitLUT-Edge v4.0</text>
+<rect x="280" y="132" width="280" height="22" rx="5" fill="#213954"/>
+<rect x="280" y="132" width="225" height="22" rx="5" fill="#53e5c1"/>
+<text x="571" y="151" font-size="21" fill="#f5faff" font-weight="700">112.74</text>
+<text x="35" y="209" font-size="22" fill="#88adff" font-weight="700">llama.cpp IQ2_M</text>
+<rect x="280" y="190" width="280" height="22" rx="5" fill="#213954"/>
+<rect x="280" y="190" width="252" height="22" rx="5" fill="#88adff"/>
+<text x="571" y="209" font-size="21" fill="#f5faff" font-weight="700">126.01</text>
+<text x="35" y="267" font-size="22" fill="#88adff" font-weight="700">llama.cpp Q2_K</text>
+<rect x="280" y="248" width="280" height="22" rx="5" fill="#213954"/>
+<rect x="280" y="248" width="188" height="22" rx="5" fill="#88adff"/>
+<text x="571" y="267" font-size="21" fill="#f5faff" font-weight="700">94.20</text>
+<text x="706" y="101" font-size="21" fill="#b7cbe3" font-weight="700">Decode   /   64 tokens</text>
+<rect x="706" y="132" width="280" height="22" rx="5" fill="#213954"/>
+<rect x="706" y="132" width="271" height="22" rx="5" fill="#53e5c1"/>
+<text x="997" y="151" font-size="21" fill="#f5faff" font-weight="700">19.36</text>
+<rect x="706" y="190" width="280" height="22" rx="5" fill="#213954"/>
+<rect x="706" y="190" width="120" height="22" rx="5" fill="#88adff"/>
+<text x="997" y="209" font-size="21" fill="#f5faff" font-weight="700">8.60</text>
+<rect x="706" y="248" width="280" height="22" rx="5" fill="#213954"/>
+<rect x="706" y="248" width="181" height="22" rx="5" fill="#88adff"/>
+<text x="997" y="267" font-size="21" fill="#f5faff" font-weight="700">12.92</text>
+</svg>

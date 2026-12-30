@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="330" viewBox="0 0 1100 330" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif"><rect width="1100" height="330" rx="22" fill="#0b1930"/>
+<text x="35" y="49" font-size="30" fill="#f5faff" font-weight="700">从模型权重到生成回复</text>
+<rect x="32" y="82" width="234" height="214" rx="13" fill="#152a46"/>
+<text x="50" y="121" font-size="17" fill="#53e5c1" font-weight="700">01   离线量化</text>
+<text x="50" y="176" font-size="33" fill="#f5faff" font-weight="700">Qwen2.5</text>
+<text x="50" y="228" font-size="20" fill="#b7cbe3" font-weight="500">分块 GPTQ</text>
+<text x="50" y="261" font-size="20" fill="#b7cbe3" font-weight="500">Hadamard 旋转</text>
+<path d="M275 180l12 10 -12 10" stroke="#53e5c1" stroke-width="3" fill="none"/>
+<rect x="299" y="82" width="234" height="214" rx="13" fill="#152a46"/>
+<text x="317" y="121" font-size="17" fill="#53e5c1" font-weight="700">02   权重存储</text>
+<text x="317" y="176" font-size="33" fill="#f5faff" font-weight="700">.blut</text>
+<text x="317" y="228" font-size="20" fill="#b7cbe3" font-weight="500">2 / 3 / 4 位混合精度</text>
+<text x="317" y="261" font-size="20" fill="#b7cbe3" font-weight="500">mmap 内存映射</text>
+<path d="M542 180l12 10 -12 10" stroke="#53e5c1" stroke-width="3" fill="none"/>
+<rect x="566" y="82" width="234" height="214" rx="13" fill="#152a46"/>
+<text x="584" y="121" font-size="17" fill="#53e5c1" font-weight="700">03   处理器</text>
+<text x="584" y="176" font-size="33" fill="#f5faff" font-weight="700">LUT</text>
+<text x="584" y="228" font-size="20" fill="#b7cbe3" font-weight="500">批量预填充</text>
+<text x="584" y="261" font-size="20" fill="#b7cbe3" font-weight="500">逐词元解码</text>
+<path d="M809 180l12 10 -12 10" stroke="#53e5c1" stroke-width="3" fill="none"/>
+<rect x="833" y="82" width="234" height="214" rx="13" fill="#152a46"/>
+<text x="851" y="121" font-size="17" fill="#53e5c1" font-weight="700">04   本地应用</text>
+<text x="851" y="176" font-size="33" fill="#f5faff" font-weight="700">对话</text>
+<text x="851" y="228" font-size="20" fill="#b7cbe3" font-weight="500">SSE 流式输出</text>
+<text x="851" y="261" font-size="20" fill="#b7cbe3" font-weight="500">按联系人保存记忆</text>
+</svg>
