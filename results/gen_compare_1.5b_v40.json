@@ -1,0 +1,50 @@
+[
+  {
+    "id": "math_logic",
+    "title": "小学奥数/逻辑题（鸡兔同笼）",
+    "user_prompt": "鸡兔同笼，共有35个头，94只脚。请问鸡和兔各有多少只？请给出简明清晰的解题步骤。",
+    "orig_text": "要解决这个问题，我们可以使用代数方法。设鸡的数量为 \\(x\\)，兔子的数量为 \\(y\\)。根据题目条件，我们可以列出以下两个方程：\n\n1. 头的数量方程：\\(x + y = 35\\)\n2. 脚的数量方程：\\(2x + 4y = 94\\)\n\n接下来，我们解这个方程组。\n\n首先，从第一个方程中解出 \\(x\\)：\n\\[x = 35 - y\\]\n\n然后，将 \\(x\\) 的表达式代入第二个方程中：\n\\[2(3",
+    "orig_decode_tok_s": 4.51,
+    "bitlut_v30_greedy_output": "这个问题可以使用代数法来解决。假设鸡的数量为x，兔的数量为y。根据题目，我们可以列出以下方程：\n\n1. 鸟的头数：x + y = 35\n2. 鸿的脚数：2x + 4y = 94\n\n我们可以用代数法来解这个方程。首先，我们可以将方程1和方程2合并，得到：\n\nx + y = 35\n2x + 4y = 94\n\n接下来，我们可以将方程1的x和y的系数乘以2，",
+    "bitlut_v31_rep11_output": "这个问题可以使用代数法来解决。\n\n设鸡的数量为x，兔子的数量为y。\n\n根据题目描述，我们可以列出以下方程：\n\n1. 鸟的总数量 + 兔的总数量 = 总数量\n2. 鸿的总重量 + 免的总重量 = 总重量\n\n现在我们知道了总头数（35）和总腿数（94）。我们可以用这些信息来设置方程：\n\n总头数 = 鸾的总数量 + 免的总数量\n总腿数 = 霒的总重量 + 免的总重量",
+    "bitlut_v31_decode_tok_s": 12.0,
+    "bitlut_v31_gen_tokens": 128,
+    "rep_penalty": 1.1,
+    "bitlut_v40_greedy_output": "这是一个经典的鸡兔同笼问题，我们可以使用代换法来解决。首先，我们假设鸡的数量为x，兔的数量为y，根据题目条件，我们可以列出以下方程组：\n1. x + y = 35 （鸡兔总数）\n2. 2x + 4y",
+    "bitlut_v40_greedy_decode_tok_s": 6.41,
+    "bitlut_v40_rep11_output": "这是一个经典的数学问题，称为“鸡兔同笼”问题。我们可以使用代数方程来解决这个问题。\n\n首先，我们设鸡的数量为x，兔子的数量为y。\n根据题目条件：\n1. 鸡兔总数：x + y = 35\n2. 鸡兔",
+    "bitlut_v40_rep11_decode_tok_s": 6.58
+  },
+  {
+    "id": "python_quicksort",
+    "title": "Python 快速排序代码题",
+    "user_prompt": "请用 Python 编写一个清晰、完整的快速排序（QuickSort）函数，并附带一个简短的测试示例。",
+    "orig_text": "快速排序是一种高效的排序算法，它使用分治法策略来把一个序列分为较小和较大的两个子序列，然后递归地排序两个子序列。以下是使用 Python 编写的快速排序函数，以及一个简单的测试示例：\n\n```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    else:\n        pivot = arr[len(arr) // 2]\n        left = [x for x in arr if x < pivot]\n        middle = [x for x in arr if x == pivot]\n        right = [x for x in arr if x > pivot]\n",
+    "orig_decode_tok_s": 4.36,
+    "bitlut_v30_greedy_output": "```python\ndef quick_sort(arr):\n    if len(arr) == 1:\n        return arr\n    else:\n        pivot = arr[1]\n        left = []\n        right = []\n        for i in range(len(arr)):\n            if arr[i] < pivot:\n                left.append(arr[i])\n            else:\n                right.append(arr[i])\n        return quick_sort(left) + [pivot] + quick_sort(right)\n\ndef test():\n    arr = [3, 4, 5, 1, 2, 7, 8, 9, 10]\n    print(quick_sort(arr))\n\nif __",
+    "bitlut_v31_rep11_output": "```python\ndef quick_sort(arr):\n    if len(arr) == 1:\n        return arr\n\n    pivot = arr[0]\n    left = []\n    right = []\n\n    for i in range(1, len(arr)):\n        if pivot > arr[i]:\n            left.append(pivot)\n            left.append(arr[i])\n        else:\n            right.append(arr[i]\n\n    # Recursively sort the left and right arrays\n    quick_sort(left)\n    quick_sort(right)\n\n# Test function\ndef test():\n    array = [384, 256, 719, 111, 1",
+    "bitlut_v31_decode_tok_s": 10.77,
+    "bitlut_v31_gen_tokens": 128,
+    "rep_penalty": 1.1,
+    "bitlut_v40_greedy_output": "好的，下面是一个使用 Python 编写的快速排序函数，并附带一个测试示例。这个函数使用了 Python 的内置排序功能，因此不需要额外的库。\n\n```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    else:\n        pivot = arr",
+    "bitlut_v40_greedy_decode_tok_s": 18.58,
+    "bitlut_v40_rep11_output": "好的，下面是一个使用Python编写快排算法的代码示例：\n\n```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n\n    else:\n        pivot = arr[0]\n        less_than_pivot = []\n        greater_than_pivot = []\n\n        for i in",
+    "bitlut_v40_rep11_decode_tok_s": 21.88
+  },
+  {
+    "id": "science_qa",
+    "title": "科普问答（天空颜色与瑞利散射）",
+    "user_prompt": "为什么天空是蓝色的，而日落时天空常常呈现红色或橙色？请用通俗准确的科学原理解释。",
+    "orig_text": "天空之所以呈现蓝色，是因为大气中的气体分子和微小颗粒会散射太阳光。太阳光是由多种颜色的光组成的，其中蓝色光的波长较短，更容易被大气中的气体分子和微小颗粒散射。因此，当太阳光穿过大气层时，蓝色光被散射得更多，所以我们看到的天空是蓝色的。\n\n然而，当太阳接近地平线时，光线需要穿过更多的大气层才能到达我们的眼睛。在这个过程中，光线被更多的气体分子和微小颗粒散射，蓝色光被散射得更多，而红色光被散射得",
+    "orig_decode_tok_s": 4.61,
+    "bitlut_v30_greedy_output": "天空呈现蓝色的原因是因为太阳光通过大气层时，光波的波长（即光的颜色）必须小于大气层的散射光波长，否则就会被散射。太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，",
+    "bitlut_v31_rep11_output": "天空呈现出蓝色的原因是因为太阳光经过大气层的散射，形成所谓的“天蓝”。当太阳下山后，光线穿过空气层的时间更长，因此颜色会变红。\n\n这个现象被称为“光散”（光散），它解释了为什么我们看到的日落时天空会呈现红色或橙色。这是因为光在通过大气层时会被分散成不同颜色的光粒子，包括红色和黄色的光粒子。\n\n这个过程称为光散，它解释了为什么我们看到的日落时天空会呈现红色或橙色。这是因为光在通过大气层时会被分散成不同颜色的",
+    "bitlut_v31_decode_tok_s": 11.11,
+    "bitlut_v31_gen_tokens": 128,
+    "rep_penalty": 1.1,
+    "bitlut_v40_greedy_output": "天空呈现蓝色是因为太阳光中的蓝色光波长较短，更容易被大气层散射掉，从而使得天空呈现蓝色。而日落时，太阳光的光波长较长，更容易被大气层散射掉，使得太阳光的颜色呈现红色或橙色。这是因为太阳光中的红色",
+    "bitlut_v40_greedy_decode_tok_s": 21.82,
+    "bitlut_v40_rep11_output": "天空之所以呈现出蓝色，是因为太阳光中的蓝色光波段在大气层中被散射得更多，从而使得天空的颜色呈现为蓝色。而日落时，太阳光的光谱会逐渐向红色、黄色方向移动，这是因为太阳光中的红色光波段更容易被散射和吸收",
+    "bitlut_v40_rep11_decode_tok_s": 2.14
+  }
+]

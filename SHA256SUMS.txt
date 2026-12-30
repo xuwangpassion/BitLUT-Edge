@@ -1,0 +1,2 @@
+f637e558a199b38f3c13ca66f02d8c9e1b883e20a7a065fe377422107836d709  qwen2.5_1.5b_bitlut_v4.blut
+b77e66479e6cfcd8daf406a7216cc51e857ebb3ad8e5414ba0dc3b43addbe60f  qwen2.5_0.5b_bitlut_v3.blut

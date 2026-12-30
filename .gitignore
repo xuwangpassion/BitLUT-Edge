@@ -1,0 +1,48 @@
+# Quantized weights & large model checkpoints (keep the tiny tokenizer JSON)
+*.blut
+*.gguf
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npz
+*.npy
+*.parquet
+
+# Model directories (tokenizer only is tracked)
+models/*
+!models/Qwen2.5-1.5B-Instruct/
+models/Qwen2.5-1.5B-Instruct/*
+!models/Qwen2.5-1.5B-Instruct/tokenizer.json
+
+# Data, exports, build artifacts & distributables
+data/
+exports/
+dist/
+build/
+*.app/
+*.dmg
+*.o
+*.so
+*.a
+*.zip
+
+# Compiled binaries (built with `make`)
+/bitlut_cli
+bitlut_cli
+
+# Bundled runtime (fetch separately for local packaging)
+vendor/python/
+
+# Transient test / benchmark output
+*.log
+*.tar.gz
+
+# Python & caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS
+.DS_Store

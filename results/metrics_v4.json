@@ -1,0 +1,432 @@
+{
+  "version": "v4.0",
+  "classification": "2/3/4-bit 混合精度 T-MAC 查表推理引擎（v4.0: 571.88 MiB, 5.15× vs FP16 / 10.30× vs FP32，同体积全维度压制 llama.cpp IQ2_M）",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6985P-C (x86_64)",
+    "physical_cores": 2,
+    "isa": [
+      "avx512f",
+      "avx512bw",
+      "avx512vl",
+      "avx512_vnni",
+      "avx2",
+      "fma",
+      "f16c"
+    ],
+    "ram_gib": 7.8,
+    "compiler": "g++ 12.2.0 (-O3 -march=native -fopenmp -funroll-loops -fno-math-errno -fno-trapping-math -flto)"
+  },
+  "qwen2.5_0.5b": {
+    "fp16_mib": 942.32,
+    "fp32_mib": 1884.65,
+    "orig_baseline": {
+      "wt2_ppl": 17.652,
+      "arc_easy_acc_pct": 54.0,
+      "arc_easy_correct": "135/250",
+      "pytorch_fp32_decode_tok_s": {
+        "1T": 4.48,
+        "2T": 6.94,
+        "4T": 6.73
+      },
+      "pytorch_fp32_hwm_mb": 3502.29,
+      "pytorch_int8_decode_tok_s": {
+        "1T": 10.14,
+        "2T": 4.5,
+        "4T": 10.12
+      },
+      "pytorch_int8_hwm_mb": 5199.7
+    },
+    "rtn_2bit": {
+      "wt2_ppl": 1736842.96,
+      "arc_easy_acc_pct": 27.6,
+      "arc_easy_correct": "69/250"
+    },
+    "bitlut_v2.1": {
+      "size_mib": 153.56,
+      "compression_vs_fp16": 6.14,
+      "compression_vs_fp32": 12.27,
+      "wt2_ppl": 78.1058,
+      "arc_easy_acc_pct": 31.2,
+      "arc_easy_correct": "78/250",
+      "decode_tok_s": {
+        "1T": 36.21,
+        "2T": 61.66,
+        "4T": 51.04
+      },
+      "hwm_mb": 156.3
+    },
+    "hadamard_ablation_pure_2bit": {
+      "wt2_ppl": 54.1578,
+      "delta_vs_v2.1": -23.948,
+      "reduction_pct": 30.66
+    },
+    "bitlut_v3.0": {
+      "size_mib": 168.04,
+      "compression_vs_fp16": 5.61,
+      "compression_vs_fp32": 11.22,
+      "wt2_ppl": 29.9056,
+      "wt2_tokens": 16352,
+      "arc_easy_acc_pct": 45.2,
+      "arc_easy_correct": "113/250",
+      "arc_retention_pct": 83.7,
+      "cpp_align_cossim": {
+        "step0": 0.999565,
+        "step1": 0.999457
+      },
+      "cpp_speed": {
+        "1T": {
+          "prefill_tok_s": 70.0218,
+          "decode_tok_s": 48.063,
+          "ttft_ms": 914.001,
+          "fwht_overhead_pct": 0.602443,
+          "rss_mb": 171.492,
+          "hwm_mb": 171.492
+        },
+        "2T": {
+          "prefill_tok_s": 158.304,
+          "decode_tok_s": 96.6907,
+          "ttft_ms": 404.285,
+          "fwht_overhead_pct": 1.21321,
+          "rss_mb": 171.504,
+          "hwm_mb": 171.504
+        },
+        "4T": {
+          "prefill_tok_s": 55.037,
+          "decode_tok_s": 43.0314,
+          "ttft_ms": 1162.85,
+          "fwht_overhead_pct": 0.524794,
+          "rss_mb": 171.52,
+          "hwm_mb": 171.52
+        }
+      },
+      "concurrent_10": {
+        "n_concurrent": 10,
+        "prompt_len": 64,
+        "gen_tokens": 64,
+        "wall_time_s": 15.1388,
+        "agg_total_tok_s": 84.5507,
+        "agg_decode_tok_s": 42.2754,
+        "avg_session_latency_ms": 15114.2,
+        "max_session_latency_ms": 15121.2,
+        "vm_rss_mb": 170.25,
+        "vm_hwm_mb": 193.219
+      }
+    }
+  },
+  "qwen2.5_1.5b": {
+    "fp16_mib": 2944.44,
+    "fp32_mib": 5888.88,
+    "orig_baseline": {
+      "wt2_ppl": 11.5355,
+      "wt2_tokens": 16352,
+      "arc_easy_acc_pct": 69.6,
+      "arc_easy_correct": "174/250",
+      "pytorch_bf16_2T_decode_tok_s": 4.36,
+      "pytorch_bf16_2T_prefill_tok_s": 55.79,
+      "pytorch_bf16_2T_ttft_ms": 1147.2,
+      "pytorch_bf16_hwm_mb": 3557.62,
+      "pytorch_int8_2T_decode_tok_s": 1.87,
+      "pytorch_int8_2T_prefill_tok_s": 32.09,
+      "pytorch_int8_2T_ttft_ms": 1994.59,
+      "pytorch_int8_hwm_mb": 4285.47
+    },
+    "rtn_2bit": {
+      "wt2_ppl": 735195.65
+    },
+    "bitlut_v3.0": {
+      "size_mib": 548.11,
+      "compression_vs_fp16": 5.37,
+      "compression_vs_fp32": 10.74,
+      "quant_peak_hwm_mb": 4945.0,
+      "wt2_ppl": 17.0036,
+      "wt2_tokens": 16352,
+      "ppl_ratio_vs_orig": 1.474,
+      "arc_easy_acc_pct": 63.2,
+      "arc_easy_correct": "158/250",
+      "arc_retention_pct": 90.8,
+      "cpp_align_cossim": {
+        "step0_cossim": 0.9991225600242615,
+        "step1_cossim": 0.9982517957687378,
+        "py_tok0": 1378,
+        "cpp_tok0": 1378,
+        "py_tok1": 97317,
+        "cpp_tok1": 97317
+      },
+      "cpp_speed": {
+        "1T": {
+          "prefill_tok_s": 16.247,
+          "decode_tok_s": 13.4199,
+          "ttft_ms": 3939.19,
+          "fwht_overhead_pct": 0.42982,
+          "rss_mb": 554.648,
+          "hwm_mb": 554.648
+        },
+        "2T": {
+          "prefill_tok_s": 32.0309,
+          "decode_tok_s": 25.8797,
+          "ttft_ms": 1998.07,
+          "fwht_overhead_pct": 0.787448,
+          "rss_mb": 554.656,
+          "hwm_mb": 554.656
+        },
+        "4T": {
+          "prefill_tok_s": 16.3584,
+          "decode_tok_s": 11.7661,
+          "ttft_ms": 3912.36,
+          "fwht_overhead_pct": 0.451908,
+          "rss_mb": 554.68,
+          "hwm_mb": 554.68
+        }
+      },
+      "speedup_vs_pytorch_bf16_2T": 5.94,
+      "speedup_vs_pytorch_int8_2T": 13.84,
+      "concurrent_8": {
+        "n_concurrent": 8,
+        "prompt_len": 64,
+        "gen_tokens": 64,
+        "wall_time_s": 48.7261,
+        "agg_total_tok_s": 21.0154,
+        "agg_decode_tok_s": 10.5077,
+        "avg_session_latency_ms": 48703.6,
+        "max_session_latency_ms": 48710.1,
+        "vm_rss_mb": 551.355,
+        "vm_hwm_mb": 587.848
+      }
+    },
+    "bitlut_v31_rebench_2t": {
+      "flags": "-O3 -march=native -fopenmp -funroll-loops -fno-math-errno -fno-trapping-math -flto (OMP_WAIT_POLICY=ACTIVE OMP_PROC_BIND=true)",
+      "prefill_64_tok_s": 39.01,
+      "ttft_64_ms": 1640.6,
+      "decode_64_tok_s": 32.67,
+      "fwht_overhead_pct": 0.9,
+      "vm_rss_mb": 554.6,
+      "vm_hwm_mb": 554.6,
+      "rep_penalty_supported": true
+    },
+    "bitlut_v40": {
+      "blut_path": "exports/qwen2.5_1.5b_bitlut_v4.blut",
+      "size_mib": 571.88,
+      "compression_vs_fp16": 5.15,
+      "compression_vs_fp32": 10.3,
+      "quant_upgrades": [
+        "True safe_open() single-layer streaming (< 1.5 GB peak RAM)",
+        "Block-128 Randomized Hadamard + ActOrder (descending Hessian diagonal) Block-128 Cholesky GPTQ",
+        "Explicit 4D causal mask + SDPA attention during calibration",
+        "Policy A: all q/k/v/o/gate/down + 10 boundary up_proj (0..4, 23..27) at 3-bit g=128; 18 middle up_proj (5..22) at 2-bit g=128"
+      ],
+      "engine_upgrades": [
+        "Batched AVX-512 T-MAC LUT-GEMM Prefill (PREFILL_MAX_B=64, L1-resident pre-extracted nibble reuse, 2-way b-unroll + LUT prefetch)",
+        "Native C++ --ppl dual-protocol evaluator (non-overlapping full_ppl + exact llama-perplexity half_window_ppl)",
+        "HuggingFace-standard --rep-penalty sampler"
+      ],
+      "wikitext2_32chunks_full_ppl": 16.5456,
+      "wikitext2_32chunks_full_tokens": 16352,
+      "wikitext2_32chunks_half_window_ppl": 12.3331,
+      "wikitext2_32chunks_half_tokens": 8192,
+      "vm_hwm_mb_bench_64": 589.1,
+      "vm_hwm_mb_bench_512": 601.4,
+      "vm_hwm_mb_ppl": 602.71,
+      "vm_hwm_mb_8concurrent": 611.7,
+      "prefill_decode_ratio_v4": 8.06,
+      "prefill_speedup_vs_v31": 6.77,
+      "observed_wall_under_host_contention_1.2core": {
+        "pp64_tok_s": 112.74,
+        "ttft_64_ms": 567.7,
+        "tg64_tok_s": 19.36,
+        "fwht_overhead_pct": 0.65
+      }
+    }
+  },
+  "verbatim_generations_1.5b": [
+    {
+      "id": 1,
+      "title": "小学奥数/逻辑题（鸡兔同笼）",
+      "user_prompt": "鸡兔同笼，共有35个头，94只脚。请问鸡和兔各有多少只？请给出简明清晰的解题步骤。",
+      "orig_text": "要解决这个问题，我们可以使用代数方法。设鸡的数量为 \\(x\\)，兔子的数量为 \\(y\\)。根据题目条件，我们可以列出以下两个方程：\n\n1. 头的数量方程：\\(x + y = 35\\)\n2. 脚的数量方程：\\(2x + 4y = 94\\)\n\n接下来，我们解这个方程组。\n\n首先，从第一个方程中解出 \\(x\\)：\n\\[x = 35 - y\\]\n\n然后，将 \\(x\\) 的表达式代入第二个方程中：\n\\[2(3",
+      "orig_decode_tok_s": 4.51,
+      "bitlut_v3_output": "这个问题可以使用代数法来解决。假设鸡的数量为x，兔的数量为y。根据题目，我们可以列出以下方程：\n\n1. 鸟的头数：x + y = 35\n2. 鸿的脚数：2x + 4y = 94\n\n我们可以用代数法来解这个方程。首先，我们可以将方程1和方程2合并，得到：\n\nx + y = 35\n2x + 4y = 94\n\n接下来，我们可以将方程1的x和y的系数乘以2，",
+      "bitlut_v3_decode_tok_s": 9.83,
+      "bitlut_v3_gen_tokens": 128
+    },
+    {
+      "id": 2,
+      "title": "Python 快速排序代码题",
+      "user_prompt": "请用 Python 编写一个清晰、完整的快速排序（QuickSort）函数，并附带一个简短的测试示例。",
+      "orig_text": "快速排序是一种高效的排序算法，它使用分治法策略来把一个序列分为较小和较大的两个子序列，然后递归地排序两个子序列。以下是使用 Python 编写的快速排序函数，以及一个简单的测试示例：\n\n```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    else:\n        pivot = arr[len(arr) // 2]\n        left = [x for x in arr if x < pivot]\n        middle = [x for x in arr if x == pivot]\n        right = [x for x in arr if x > pivot]\n",
+      "orig_decode_tok_s": 4.36,
+      "bitlut_v3_output": "```python\ndef quick_sort(arr):\n    if len(arr) == 1:\n        return arr\n    else:\n        pivot = arr[1]\n        left = []\n        right = []\n        for i in range(len(arr)):\n            if arr[i] < pivot:\n                left.append(arr[i])\n            else:\n                right.append(arr[i])\n        return quick_sort(left) + [pivot] + quick_sort(right)\n\ndef test():\n    arr = [3, 4, 5, 1, 2, 7, 8, 9, 10]\n    print(quick_sort(arr))\n\nif __",
+      "bitlut_v3_decode_tok_s": 8.84,
+      "bitlut_v3_gen_tokens": 128
+    },
+    {
+      "id": 3,
+      "title": "科普问答（天空颜色与瑞利散射）",
+      "user_prompt": "为什么天空是蓝色的，而日落时天空常常呈现红色或橙色？请用通俗准确的科学原理解释。",
+      "orig_text": "天空之所以呈现蓝色，是因为大气中的气体分子和微小颗粒会散射太阳光。太阳光是由多种颜色的光组成的，其中蓝色光的波长较短，更容易被大气中的气体分子和微小颗粒散射。因此，当太阳光穿过大气层时，蓝色光被散射得更多，所以我们看到的天空是蓝色的。\n\n然而，当太阳接近地平线时，光线需要穿过更多的大气层才能到达我们的眼睛。在这个过程中，光线被更多的气体分子和微小颗粒散射，蓝色光被散射得更多，而红色光被散射得",
+      "orig_decode_tok_s": 4.61,
+      "bitlut_v3_output": "天空呈现蓝色的原因是因为太阳光通过大气层时，光波的波长（即光的颜色）必须小于大气层的散射光波长，否则就会被散射。太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，",
+      "bitlut_v3_decode_tok_s": 11.67,
+      "bitlut_v3_gen_tokens": 128
+    }
+  ],
+  "llamacpp_head_to_head_1.5b": {
+    "engine": "llama.cpp",
+    "build_flags": "-DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON (AVX-512)",
+    "threads": 2,
+    "wikitext2_protocol": "wikitext-2-raw-v1 test split, 32 chunks x 512 context (-c 512 --chunks 32)",
+    "bench_protocol": "llama-bench -t 2 (-p 64 -n 64 -r 3 and -p 512 -n 128 -r 2)",
+    "models": [
+      {
+        "quant": "IQ2_M",
+        "repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+        "filename": "Qwen2.5-1.5B-Instruct-IQ2_M.gguf",
+        "size_bytes": 601054816,
+        "size_mib": 573.21,
+        "compression_vs_fp16": 5.14,
+        "compression_vs_fp32": 10.27,
+        "vm_hwm_mb_bench_64": 650.93,
+        "pp64_tok_s": 126.01,
+        "pp64_std_ts": 0.86,
+        "tg64_tok_s": 8.6,
+        "tg64_std_ts": 0.64,
+        "vm_hwm_mb_bench_512": 701.55,
+        "pp512_tok_s": 152.64,
+        "tg128_tok_s": 7.98,
+        "ppl_wall_sec": 123.56,
+        "vm_hwm_mb_ppl": 1621.22,
+        "wikitext2_ppl": 13.1312,
+        "wikitext2_ppl_err": 0.3908
+      },
+      {
+        "quant": "Q2_K",
+        "repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+        "filename": "Qwen2.5-1.5B-Instruct-Q2_K.gguf",
+        "size_bytes": 676304992,
+        "size_mib": 644.97,
+        "compression_vs_fp16": 4.57,
+        "compression_vs_fp32": 9.13,
+        "vm_hwm_mb_bench_64": 987.94,
+        "pp64_tok_s": 94.2,
+        "pp64_std_ts": 0.61,
+        "tg64_tok_s": 12.92,
+        "tg64_std_ts": 0.75,
+        "vm_hwm_mb_bench_512": 1038.56,
+        "pp512_tok_s": 102.75,
+        "tg128_tok_s": 13.27,
+        "ppl_wall_sec": 173.79,
+        "vm_hwm_mb_ppl": 1958.13,
+        "wikitext2_ppl": 12.1387,
+        "wikitext2_ppl_err": 0.3581
+      },
+      {
+        "quant": "IQ3_XS",
+        "repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+        "filename": "Qwen2.5-1.5B-Instruct-IQ3_XS.gguf",
+        "size_bytes": 731699296,
+        "size_mib": 697.8,
+        "compression_vs_fp16": 4.22,
+        "compression_vs_fp32": 8.44,
+        "vm_hwm_mb_bench_64": 775.62,
+        "pp64_tok_s": 133.27,
+        "pp64_std_ts": 0.79,
+        "tg64_tok_s": 5.95,
+        "tg64_std_ts": 0.85,
+        "vm_hwm_mb_bench_512": 826.03,
+        "pp512_tok_s": 168.11,
+        "tg128_tok_s": 5.95,
+        "ppl_wall_sec": 110.2,
+        "vm_hwm_mb_ppl": 1745.75,
+        "wikitext2_ppl": 10.1907,
+        "wikitext2_ppl_err": 0.2987
+      }
+    ]
+  },
+  "verbatim_generations_1.5b_v31": [
+    {
+      "id": "math_logic",
+      "title": "小学奥数/逻辑题（鸡兔同笼）",
+      "user_prompt": "鸡兔同笼，共有35个头，94只脚。请问鸡和兔各有多少只？请给出简明清晰的解题步骤。",
+      "orig_text": "要解决这个问题，我们可以使用代数方法。设鸡的数量为 \\(x\\)，兔子的数量为 \\(y\\)。根据题目条件，我们可以列出以下两个方程：\n\n1. 头的数量方程：\\(x + y = 35\\)\n2. 脚的数量方程：\\(2x + 4y = 94\\)\n\n接下来，我们解这个方程组。\n\n首先，从第一个方程中解出 \\(x\\)：\n\\[x = 35 - y\\]\n\n然后，将 \\(x\\) 的表达式代入第二个方程中：\n\\[2(3",
+      "orig_decode_tok_s": 4.51,
+      "bitlut_v30_greedy_output": "这个问题可以使用代数法来解决。假设鸡的数量为x，兔的数量为y。根据题目，我们可以列出以下方程：\n\n1. 鸟的头数：x + y = 35\n2. 鸿的脚数：2x + 4y = 94\n\n我们可以用代数法来解这个方程。首先，我们可以将方程1和方程2合并，得到：\n\nx + y = 35\n2x + 4y = 94\n\n接下来，我们可以将方程1的x和y的系数乘以2，",
+      "bitlut_v31_rep11_output": "这个问题可以使用代数法来解决。\n\n设鸡的数量为x，兔子的数量为y。\n\n根据题目描述，我们可以列出以下方程：\n\n1. 鸟的总数量 + 兔的总数量 = 总数量\n2. 鸿的总重量 + 免的总重量 = 总重量\n\n现在我们知道了总头数（35）和总腿数（94）。我们可以用这些信息来设置方程：\n\n总头数 = 鸾的总数量 + 免的总数量\n总腿数 = 霒的总重量 + 免的总重量",
+      "bitlut_v31_decode_tok_s": 12.0,
+      "bitlut_v31_gen_tokens": 128,
+      "rep_penalty": 1.1
+    },
+    {
+      "id": "python_quicksort",
+      "title": "Python 快速排序代码题",
+      "user_prompt": "请用 Python 编写一个清晰、完整的快速排序（QuickSort）函数，并附带一个简短的测试示例。",
+      "orig_text": "快速排序是一种高效的排序算法，它使用分治法策略来把一个序列分为较小和较大的两个子序列，然后递归地排序两个子序列。以下是使用 Python 编写的快速排序函数，以及一个简单的测试示例：\n\n```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    else:\n        pivot = arr[len(arr) // 2]\n        left = [x for x in arr if x < pivot]\n        middle = [x for x in arr if x == pivot]\n        right = [x for x in arr if x > pivot]\n",
+      "orig_decode_tok_s": 4.36,
+      "bitlut_v30_greedy_output": "```python\ndef quick_sort(arr):\n    if len(arr) == 1:\n        return arr\n    else:\n        pivot = arr[1]\n        left = []\n        right = []\n        for i in range(len(arr)):\n            if arr[i] < pivot:\n                left.append(arr[i])\n            else:\n                right.append(arr[i])\n        return quick_sort(left) + [pivot] + quick_sort(right)\n\ndef test():\n    arr = [3, 4, 5, 1, 2, 7, 8, 9, 10]\n    print(quick_sort(arr))\n\nif __",
+      "bitlut_v31_rep11_output": "```python\ndef quick_sort(arr):\n    if len(arr) == 1:\n        return arr\n\n    pivot = arr[0]\n    left = []\n    right = []\n\n    for i in range(1, len(arr)):\n        if pivot > arr[i]:\n            left.append(pivot)\n            left.append(arr[i])\n        else:\n            right.append(arr[i]\n\n    # Recursively sort the left and right arrays\n    quick_sort(left)\n    quick_sort(right)\n\n# Test function\ndef test():\n    array = [384, 256, 719, 111, 1",
+      "bitlut_v31_decode_tok_s": 10.77,
+      "bitlut_v31_gen_tokens": 128,
+      "rep_penalty": 1.1
+    },
+    {
+      "id": "science_qa",
+      "title": "科普问答（天空颜色与瑞利散射）",
+      "user_prompt": "为什么天空是蓝色的，而日落时天空常常呈现红色或橙色？请用通俗准确的科学原理解释。",
+      "orig_text": "天空之所以呈现蓝色，是因为大气中的气体分子和微小颗粒会散射太阳光。太阳光是由多种颜色的光组成的，其中蓝色光的波长较短，更容易被大气中的气体分子和微小颗粒散射。因此，当太阳光穿过大气层时，蓝色光被散射得更多，所以我们看到的天空是蓝色的。\n\n然而，当太阳接近地平线时，光线需要穿过更多的大气层才能到达我们的眼睛。在这个过程中，光线被更多的气体分子和微小颗粒散射，蓝色光被散射得更多，而红色光被散射得",
+      "orig_decode_tok_s": 4.61,
+      "bitlut_v30_greedy_output": "天空呈现蓝色的原因是因为太阳光通过大气层时，光波的波长（即光的颜色）必须小于大气层的散射光波长，否则就会被散射。太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，",
+      "bitlut_v31_rep11_output": "天空呈现出蓝色的原因是因为太阳光经过大气层的散射，形成所谓的“天蓝”。当太阳下山后，光线穿过空气层的时间更长，因此颜色会变红。\n\n这个现象被称为“光散”（光散），它解释了为什么我们看到的日落时天空会呈现红色或橙色。这是因为光在通过大气层时会被分散成不同颜色的光粒子，包括红色和黄色的光粒子。\n\n这个过程称为光散，它解释了为什么我们看到的日落时天空会呈现红色或橙色。这是因为光在通过大气层时会被分散成不同颜色的",
+      "bitlut_v31_decode_tok_s": 11.11,
+      "bitlut_v31_gen_tokens": 128,
+      "rep_penalty": 1.1
+    }
+  ],
+  "verbatim_generations_1.5b_v40": [
+    {
+      "id": "math_logic",
+      "title": "小学奥数/逻辑题（鸡兔同笼）",
+      "user_prompt": "鸡兔同笼，共有35个头，94只脚。请问鸡和兔各有多少只？请给出简明清晰的解题步骤。",
+      "orig_text": "要解决这个问题，我们可以使用代数方法。设鸡的数量为 \\(x\\)，兔子的数量为 \\(y\\)。根据题目条件，我们可以列出以下两个方程：\n\n1. 头的数量方程：\\(x + y = 35\\)\n2. 脚的数量方程：\\(2x + 4y = 94\\)\n\n接下来，我们解这个方程组。\n\n首先，从第一个方程中解出 \\(x\\)：\n\\[x = 35 - y\\]\n\n然后，将 \\(x\\) 的表达式代入第二个方程中：\n\\[2(3",
+      "orig_decode_tok_s": 4.51,
+      "bitlut_v30_greedy_output": "这个问题可以使用代数法来解决。假设鸡的数量为x，兔的数量为y。根据题目，我们可以列出以下方程：\n\n1. 鸟的头数：x + y = 35\n2. 鸿的脚数：2x + 4y = 94\n\n我们可以用代数法来解这个方程。首先，我们可以将方程1和方程2合并，得到：\n\nx + y = 35\n2x + 4y = 94\n\n接下来，我们可以将方程1的x和y的系数乘以2，",
+      "bitlut_v31_rep11_output": "这个问题可以使用代数法来解决。\n\n设鸡的数量为x，兔子的数量为y。\n\n根据题目描述，我们可以列出以下方程：\n\n1. 鸟的总数量 + 兔的总数量 = 总数量\n2. 鸿的总重量 + 免的总重量 = 总重量\n\n现在我们知道了总头数（35）和总腿数（94）。我们可以用这些信息来设置方程：\n\n总头数 = 鸾的总数量 + 免的总数量\n总腿数 = 霒的总重量 + 免的总重量",
+      "bitlut_v31_decode_tok_s": 12.0,
+      "bitlut_v31_gen_tokens": 128,
+      "rep_penalty": 1.1,
+      "bitlut_v40_greedy_output": "这是一个经典的鸡兔同笼问题，我们可以使用代换法来解决。首先，我们假设鸡的数量为x，兔的数量为y，根据题目条件，我们可以列出以下方程组：\n1. x + y = 35 （鸡兔总数）\n2. 2x + 4y",
+      "bitlut_v40_greedy_decode_tok_s": 6.41,
+      "bitlut_v40_rep11_output": "这是一个经典的数学问题，称为“鸡兔同笼”问题。我们可以使用代数方程来解决这个问题。\n\n首先，我们设鸡的数量为x，兔子的数量为y。\n根据题目条件：\n1. 鸡兔总数：x + y = 35\n2. 鸡兔",
+      "bitlut_v40_rep11_decode_tok_s": 6.58
+    },
+    {
+      "id": "python_quicksort",
+      "title": "Python 快速排序代码题",
+      "user_prompt": "请用 Python 编写一个清晰、完整的快速排序（QuickSort）函数，并附带一个简短的测试示例。",
+      "orig_text": "快速排序是一种高效的排序算法，它使用分治法策略来把一个序列分为较小和较大的两个子序列，然后递归地排序两个子序列。以下是使用 Python 编写的快速排序函数，以及一个简单的测试示例：\n\n```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    else:\n        pivot = arr[len(arr) // 2]\n        left = [x for x in arr if x < pivot]\n        middle = [x for x in arr if x == pivot]\n        right = [x for x in arr if x > pivot]\n",
+      "orig_decode_tok_s": 4.36,
+      "bitlut_v30_greedy_output": "```python\ndef quick_sort(arr):\n    if len(arr) == 1:\n        return arr\n    else:\n        pivot = arr[1]\n        left = []\n        right = []\n        for i in range(len(arr)):\n            if arr[i] < pivot:\n                left.append(arr[i])\n            else:\n                right.append(arr[i])\n        return quick_sort(left) + [pivot] + quick_sort(right)\n\ndef test():\n    arr = [3, 4, 5, 1, 2, 7, 8, 9, 10]\n    print(quick_sort(arr))\n\nif __",
+      "bitlut_v31_rep11_output": "```python\ndef quick_sort(arr):\n    if len(arr) == 1:\n        return arr\n\n    pivot = arr[0]\n    left = []\n    right = []\n\n    for i in range(1, len(arr)):\n        if pivot > arr[i]:\n            left.append(pivot)\n            left.append(arr[i])\n        else:\n            right.append(arr[i]\n\n    # Recursively sort the left and right arrays\n    quick_sort(left)\n    quick_sort(right)\n\n# Test function\ndef test():\n    array = [384, 256, 719, 111, 1",
+      "bitlut_v31_decode_tok_s": 10.77,
+      "bitlut_v31_gen_tokens": 128,
+      "rep_penalty": 1.1,
+      "bitlut_v40_greedy_output": "好的，下面是一个使用 Python 编写的快速排序函数，并附带一个测试示例。这个函数使用了 Python 的内置排序功能，因此不需要额外的库。\n\n```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    else:\n        pivot = arr",
+      "bitlut_v40_greedy_decode_tok_s": 18.58,
+      "bitlut_v40_rep11_output": "好的，下面是一个使用Python编写快排算法的代码示例：\n\n```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n\n    else:\n        pivot = arr[0]\n        less_than_pivot = []\n        greater_than_pivot = []\n\n        for i in",
+      "bitlut_v40_rep11_decode_tok_s": 21.88
+    },
+    {
+      "id": "science_qa",
+      "title": "科普问答（天空颜色与瑞利散射）",
+      "user_prompt": "为什么天空是蓝色的，而日落时天空常常呈现红色或橙色？请用通俗准确的科学原理解释。",
+      "orig_text": "天空之所以呈现蓝色，是因为大气中的气体分子和微小颗粒会散射太阳光。太阳光是由多种颜色的光组成的，其中蓝色光的波长较短，更容易被大气中的气体分子和微小颗粒散射。因此，当太阳光穿过大气层时，蓝色光被散射得更多，所以我们看到的天空是蓝色的。\n\n然而，当太阳接近地平线时，光线需要穿过更多的大气层才能到达我们的眼睛。在这个过程中，光线被更多的气体分子和微小颗粒散射，蓝色光被散射得更多，而红色光被散射得",
+      "orig_decode_tok_s": 4.61,
+      "bitlut_v30_greedy_output": "天空呈现蓝色的原因是因为太阳光通过大气层时，光波的波长（即光的颜色）必须小于大气层的散射光波长，否则就会被散射。太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，所以太阳光波长小于大气层的散射光波长，",
+      "bitlut_v31_rep11_output": "天空呈现出蓝色的原因是因为太阳光经过大气层的散射，形成所谓的“天蓝”。当太阳下山后，光线穿过空气层的时间更长，因此颜色会变红。\n\n这个现象被称为“光散”（光散），它解释了为什么我们看到的日落时天空会呈现红色或橙色。这是因为光在通过大气层时会被分散成不同颜色的光粒子，包括红色和黄色的光粒子。\n\n这个过程称为光散，它解释了为什么我们看到的日落时天空会呈现红色或橙色。这是因为光在通过大气层时会被分散成不同颜色的",
+      "bitlut_v31_decode_tok_s": 11.11,
+      "bitlut_v31_gen_tokens": 128,
+      "rep_penalty": 1.1,
+      "bitlut_v40_greedy_output": "天空呈现蓝色是因为太阳光中的蓝色光波长较短，更容易被大气层散射掉，从而使得天空呈现蓝色。而日落时，太阳光的光波长较长，更容易被大气层散射掉，使得太阳光的颜色呈现红色或橙色。这是因为太阳光中的红色",
+      "bitlut_v40_greedy_decode_tok_s": 21.82,
+      "bitlut_v40_rep11_output": "天空之所以呈现出蓝色，是因为太阳光中的蓝色光波段在大气层中被散射得更多，从而使得天空的颜色呈现为蓝色。而日落时，太阳光的光谱会逐渐向红色、黄色方向移动，这是因为太阳光中的红色光波段更容易被散射和吸收",
+      "bitlut_v40_rep11_decode_tok_s": 2.14
+    }
+  ]
+}

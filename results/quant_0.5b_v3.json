@@ -1,0 +1,17 @@
+{
+  "model_dir": "models/Qwen2.5-0.5B-Instruct",
+  "policy": "mixed",
+  "hadamard_blk": 128,
+  "fp16_size_mib": 942.32,
+  "fp32_size_mib": 1884.65,
+  "blut_size_bytes": 176207808,
+  "blut_size_mib": 168.04,
+  "compression_vs_fp16": 5.61,
+  "compression_vs_fp32": 11.22,
+  "wikitext2_ppl": null,
+  "wikitext2_tokens": null,
+  "arc_easy_acc": null,
+  "arc_easy_correct": null,
+  "arc_easy_total": null,
+  "peak_rss_mb": 1408.8
+}
