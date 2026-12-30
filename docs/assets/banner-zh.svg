@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="BitLUT-Edge v4.1 — 本地 AI 智能助手与好友圈">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060a17"/>
+      <stop offset="0.55" stop-color="#0a1024"/>
+      <stop offset="1" stop-color="#10152e"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.16" cy="0.12" r="0.55">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.48"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.88" cy="0.92" r="0.6">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="0.58" cy="0.0" r="0.42">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="iconBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b8cf9"/>
+      <stop offset="0.55" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="titleText" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c7d2fe"/>
+    </linearGradient>
+    <filter id="iconShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#glowA)"/>
+  <rect width="1280" height="400" fill="url(#glowB)"/>
+  <rect width="1280" height="400" fill="url(#glowC)"/>
+  <rect width="1280" height="400" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="1279" height="399" fill="none" stroke="#ffffff" stroke-opacity="0.07"/>
+
+  <g fill="none" stroke="#a5b4fc" stroke-opacity="0.12" stroke-width="2">
+    <path d="M1128 86 L1204 130 L1204 218 L1128 262 L1052 218 L1052 130 Z"/>
+    <path d="M1204 190 L1274 230 L1274 310 L1204 350 L1134 310 L1134 230 Z" stroke-opacity="0.08"/>
+    <path d="M1128 152 L1164 173 L1164 215 L1128 236 L1092 215 L1092 173 Z" stroke-opacity="0.16" stroke="#22d3ee"/>
+  </g>
+  <circle cx="1128" cy="174" r="24" fill="#22d3ee" fill-opacity="0.18" filter="url(#softGlow)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+    <rect x="1162" y="34" width="74" height="32" rx="16" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="1199" y="55" text-anchor="middle" font-size="14" font-weight="600" fill="#c7d2fe">v4.1</text>
+  </g>
+
+  <g filter="url(#iconShadow)">
+    <rect x="84" y="116" width="140" height="140" rx="38" fill="url(#iconBg)"/>
+  </g>
+  <rect x="85" y="117" width="138" height="138" rx="37" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M154 138 L190 159 L190 201 L154 222 L118 201 L118 159 Z" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M154 158.5 L173 169.5 L173 190.5 L154 201.5 L135 190.5 L135 169.5 Z" fill="#ffffff" fill-opacity="0.95"/>
+  <circle cx="206" cy="238" r="7" fill="#34d399" stroke="#0a1024" stroke-width="3"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+    <text x="270" y="180" font-size="68" font-weight="800" letter-spacing="-0.5" fill="url(#titleText)">BitLUT-Edge</text>
+    <text x="273" y="218" font-size="19" font-weight="600" letter-spacing="2.2" fill="#a5b4fc">本地 AI 智能助手 · 好友圈 · MEM-OS 三层记忆</text>
+    <text x="273" y="252" font-size="18.5" fill="#94a3b8">自研 2/3/4-bit T-MAC CPU 引擎 · Apple Silicon 纯离线运行</text>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#dbe3ff">
+    <rect x="273" y="286" width="196" height="38" rx="19" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="371" y="310" text-anchor="middle">Qwen2.5 0.5B / 1.5B</text>
+
+    <rect x="481" y="286" width="202" height="38" rx="19" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="582" y="310" text-anchor="middle">ARM NEON + OpenMP</text>
+
+    <rect x="695" y="286" width="166" height="38" rx="19" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="778" y="310" text-anchor="middle">纯 Python 标准库</text>
+
+    <rect x="873" y="286" width="166" height="38" rx="19" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="956" y="310" text-anchor="middle">MIT / Apache-2.0</text>
+  </g>
+</svg>
